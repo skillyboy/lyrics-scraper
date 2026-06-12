@@ -25,6 +25,12 @@ token:
 $env:GENIUS_TOKEN = "your_token"
 ```
 
+For scheduled runs, put the token in a local `.env` file:
+
+```text
+GENIUS_TOKEN=your_token
+```
+
 ## Usage
 
 Build discographies:
@@ -42,6 +48,16 @@ python lyrics_scraper.py "Burna Boy" "Wizkid"
 python lyrics_scraper.py --file artists.txt
 ```
 
+## Automation
+
+The Windows scheduled task runs this script daily:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_lyrics_scraper.ps1
+```
+
+Logs are written to `logs/`.
+
 ## Project Layout
 
 ```text
@@ -53,6 +69,7 @@ python lyrics_scraper.py --file artists.txt
 |-- lyrics/
 |-- PROJECT_NOTES.md
 |-- requirements.txt
+|-- scripts/
 `-- README.md
 ```
 

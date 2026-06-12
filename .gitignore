@@ -5,9 +5,11 @@ venv/
 env/
 .env
 .env.*
+!.env.example
 
 # Generated output / local data
 lyrics/
+logs/
 
 # OS/editor noise
 .DS_Store
