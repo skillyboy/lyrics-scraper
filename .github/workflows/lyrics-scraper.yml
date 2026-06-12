@@ -1,6 +1,9 @@
 name: Lyrics Scraper
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
     # Restart often enough to keep progressing across GitHub's 6-hour job limit.
