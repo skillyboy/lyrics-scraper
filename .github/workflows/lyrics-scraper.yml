@@ -34,8 +34,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Restore cached lyrics
-        uses: actions/cache/restore@v4
+      - name: Restore and save cached lyrics
+        uses: actions/cache@v4
         with:
           path: lyrics
           key: lyrics-${{ github.run_id }}
@@ -72,13 +72,6 @@ jobs:
             pass=$((pass + 1))
             sleep 300
           done
-
-      - name: Save lyrics cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: lyrics
-          key: lyrics-${{ github.run_id }}
 
       - name: Upload lyrics artifact
         if: always()
