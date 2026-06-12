@@ -11,8 +11,14 @@ import unicodedata
 from pathlib import Path
 
 SKIP_RE = re.compile(
-    r"^\s*(intro|outro|interlude|skit|instrumental|prelude|segue)\s*[:\-]?\s*$",
+    r"(^|\b)(intro|outro|interlude|skit|instrumental|prelude|segue)(\b|[:\-.])",
     re.IGNORECASE,
+)
+INVALID_LYRIC_MARKERS = (
+    "lyrics for this song have yet to be released",
+    "lyrics not available",
+    "coming soon",
+    "embedshare urlcopyembedcopy",
 )
 
 
@@ -27,6 +33,16 @@ def artist_name_from_csv(csv_path: Path) -> str:
     with csv_path.open(encoding="utf-8") as handle:
         first = next(csv.DictReader(handle), None)
     return (first or {}).get("Artist", "").strip() or csv_path.stem.replace("_", " ")
+
+
+def is_valid_lyrics(path: Path) -> bool:
+    if not path.exists() or path.stat().st_size == 0:
+        return False
+    text = path.read_text(encoding="utf-8", errors="replace").strip()
+    if len(text) < 120:
+        return False
+    lowered = text.lower()
+    return not any(marker in lowered for marker in INVALID_LYRIC_MARKERS)
 
 
 def main() -> int:
@@ -51,12 +67,12 @@ def main() -> int:
         with csv_path.open(encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
                 title = row.get("Song Title", "").strip()
-                if not title or SKIP_RE.match(title):
+                if not title or SKIP_RE.search(title):
                     continue
 
                 total += 1
                 lyric_path = artist_dir / f"{safe_filename(title)}.txt"
-                if lyric_path.exists() and lyric_path.stat().st_size > 0:
+                if is_valid_lyrics(lyric_path):
                     saved += 1
                 else:
                     missing.append(f"{artist}\t{title}")

@@ -54,10 +54,16 @@ except ImportError:
 DISCOG_DIR = Path("discographies")
 LYRICS_DIR = Path("lyrics")
 NOT_FOUND_LOG = LYRICS_DIR / "_NOT_FOUND.log"
+INVALID_LYRIC_MARKERS = (
+    "lyrics for this song have yet to be released",
+    "lyrics not available",
+    "coming soon",
+    "embedshare urlcopyembedcopy",
+)
 
 # Titles that are certainly instrumental / have no lyrics worth fetching
 _SKIP_RE = re.compile(
-    r"^\s*(intro|outro|interlude|skit|instrumental|prelude|segue)\s*[:\-]?\s*$",
+    r"(^|\b)(intro|outro|interlude|skit|instrumental|prelude|segue)(\b|[:\-.])",
     re.IGNORECASE,
 )
 
@@ -78,6 +84,17 @@ def strip_features(title: str) -> str:
     title = re.sub(r"\s*\(.*?\)", "", title)
     title = re.sub(r"\s*\[.*?\]", "", title)
     return title.strip()
+
+
+def is_valid_lyrics(text: str | None) -> bool:
+    """Return True when Genius returned usable lyric text, not a placeholder."""
+    if not text:
+        return False
+    stripped = text.strip()
+    if len(stripped) < 120:
+        return False
+    lowered = stripped.lower()
+    return not any(marker in lowered for marker in INVALID_LYRIC_MARKERS)
 
 
 # ── CSV loading ────────────────────────────────────────────────────────────────
@@ -142,7 +159,7 @@ def process_artist(genius: lyricsgenius.Genius, artist_name: str) -> None:
     eligible = [
         row for row in songs
         if row.get("Song Title", "").strip()
-        and not _SKIP_RE.match(row["Song Title"].strip())
+        and not _SKIP_RE.search(row["Song Title"].strip())
     ]
 
     total   = len(eligible)
@@ -154,14 +171,16 @@ def process_artist(genius: lyricsgenius.Genius, artist_name: str) -> None:
         title = row["Song Title"].strip()
         lyric_file = out_dir / f"{safe_filename(title)}.txt"
 
-        if lyric_file.exists():
+        if lyric_file.exists() and is_valid_lyrics(lyric_file.read_text(encoding="utf-8")):
             skipped += 1
             continue
+        if lyric_file.exists():
+            lyric_file.unlink()
 
         print(f"  [{idx}/{total}] {title} ...", end=" ", flush=True)
         lyrics = fetch_lyrics(genius, artist_name, title)
 
-        if lyrics:
+        if is_valid_lyrics(lyrics):
             lyric_file.write_text(lyrics, encoding="utf-8")
             print("saved", flush=True)
             saved += 1
