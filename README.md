@@ -52,8 +52,9 @@ python lyrics_scraper.py --file artists.txt
 
 ### GitHub Actions
 
-The online cron runs daily through GitHub Actions at `01:00 UTC`, which is
-`02:00 Africa/Lagos`.
+The online cron runs through GitHub Actions every 6 hours. Each run loops for up
+to 330 minutes, saves the generated `lyrics/` directory in the Actions cache, and
+the next scheduled run resumes from that cache.
 
 Before it can fetch lyrics, add this repository secret on GitHub:
 
@@ -64,8 +65,10 @@ GENIUS_TOKEN
 You can also run it manually from the repository's **Actions** tab using the
 `Lyrics Scraper` workflow.
 
-The workflow refreshes `discographies/` and commits CSV changes back to `main`.
-Generated `lyrics/` output is ignored by Git.
+The workflow refreshes `discographies/`, keeps retrying lyric fetches until all
+eligible songs have lyric files or the CI time budget expires, and commits CSV
+changes back to `main`. Generated `lyrics/` output is ignored by Git, cached
+between CI runs, and uploaded as a 30-day workflow artifact.
 
 ### Local Windows Runner
 

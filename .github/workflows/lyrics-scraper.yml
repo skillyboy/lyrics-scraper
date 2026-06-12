@@ -3,8 +3,8 @@ name: Lyrics Scraper
 on:
   workflow_dispatch:
   schedule:
-    # 02:00 Africa/Lagos, which is 01:00 UTC.
-    - cron: "0 1 * * *"
+    # Restart often enough to keep progressing across GitHub's 6-hour job limit.
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
@@ -31,13 +31,60 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Refresh discographies
-        run: python afro_discographies.py --file artists.txt
+      - name: Restore cached lyrics
+        uses: actions/cache/restore@v4
+        with:
+          path: lyrics
+          key: lyrics-${{ github.run_id }}
+          restore-keys: |
+            lyrics-
 
-      - name: Fetch lyrics
+      - name: Scrape until complete or time budget expires
         env:
           GENIUS_TOKEN: ${{ secrets.GENIUS_TOKEN }}
-        run: python lyrics_scraper.py
+        run: |
+          if [ -z "$GENIUS_TOKEN" ]; then
+            echo "GENIUS_TOKEN repository secret is missing."
+            exit 1
+          fi
+
+          deadline=$((SECONDS + 330 * 60))
+          pass=1
+
+          while true; do
+            echo "===== Scraper pass $pass ====="
+            python afro_discographies.py --file artists.txt
+            python lyrics_scraper.py
+
+            if python scripts/lyrics_status.py --fail-if-incomplete; then
+              echo "All eligible songs have lyric files."
+              break
+            fi
+
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "CI time budget reached. The next scheduled run will resume from cache."
+              break
+            fi
+
+            pass=$((pass + 1))
+            sleep 300
+          done
+
+      - name: Save lyrics cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: lyrics
+          key: lyrics-${{ github.run_id }}
+
+      - name: Upload lyrics artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lyrics-${{ github.run_id }}
+          path: lyrics
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Commit updated discographies
         run: |
