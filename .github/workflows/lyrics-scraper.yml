@@ -1,0 +1,52 @@
+name: Lyrics Scraper
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 02:00 Africa/Lagos, which is 01:00 UTC.
+    - cron: "0 1 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lyrics-scraper
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Refresh discographies
+        run: python afro_discographies.py --file artists.txt
+
+      - name: Fetch lyrics
+        env:
+          GENIUS_TOKEN: ${{ secrets.GENIUS_TOKEN }}
+        run: python lyrics_scraper.py
+
+      - name: Commit updated discographies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discographies
+          if git diff --cached --quiet; then
+            echo "No discography changes to commit."
+          else
+            git commit -m "Refresh discographies"
+            git push
+          fi

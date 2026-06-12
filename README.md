@@ -50,7 +50,26 @@ python lyrics_scraper.py --file artists.txt
 
 ## Automation
 
-The Windows scheduled task runs this script daily:
+### GitHub Actions
+
+The online cron runs daily through GitHub Actions at `01:00 UTC`, which is
+`02:00 Africa/Lagos`.
+
+Before it can fetch lyrics, add this repository secret on GitHub:
+
+```text
+GENIUS_TOKEN
+```
+
+You can also run it manually from the repository's **Actions** tab using the
+`Lyrics Scraper` workflow.
+
+The workflow refreshes `discographies/` and commits CSV changes back to `main`.
+Generated `lyrics/` output is ignored by Git.
+
+### Local Windows Runner
+
+For local scheduled runs, this script is available:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_lyrics_scraper.ps1
