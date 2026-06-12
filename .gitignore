@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Generated output / local data
+lyrics/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
