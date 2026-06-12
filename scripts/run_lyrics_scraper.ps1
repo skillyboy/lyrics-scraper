@@ -27,8 +27,11 @@ $logPath = Join-Path $logDir "lyrics-scraper-$timestamp.log"
 
 Start-Transcript -Path $logPath -Append | Out-Null
 try {
+    Write-Host "Starting artist discovery at $(Get-Date -Format o)"
+    python .\scripts\discover_artists.py --max-new 10 --min-fans 5000
+
     Write-Host "Starting discography refresh at $(Get-Date -Format o)"
-    python .\afro_discographies.py --file .\artists.txt
+    python .\afro_discographies.py --file .\artists.txt --include-singles
 
     Write-Host "Starting lyrics refresh at $(Get-Date -Format o)"
     python .\lyrics_scraper.py

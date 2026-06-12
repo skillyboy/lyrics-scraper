@@ -11,6 +11,7 @@ RUN IT (unattended):
     python afro_discographies.py --file artists.txt
     python afro_discographies.py "Asake" "Tems"
     python afro_discographies.py --include-singles
+    python afro_discographies.py --refresh --include-singles
 
 Rate-limit handling:
 - Adaptive throttle: a token-bucket keeps us under ~45 req / 5s.
@@ -103,12 +104,12 @@ def safe_filename(n):
 def lyrics_link(a,t):
     return f"https://genius.com/search?q={quote_plus(a+' '+t)}"
 
-def fetch_one(name, outdir, include_singles):
+def fetch_one(name, outdir, include_singles, refresh=False):
     art = find_artist(name)
     if not art:
         print(f"  !! not found: {name}", flush=True); return None
     fn = outdir / f"{safe_filename(art['name'])}.csv"
-    if fn.exists():
+    if fn.exists() and not refresh:
         print(f"  skip (already done): {art['name']}", flush=True); return fn
     print(f"  matched: {art['name']}", flush=True)
     rows, seen = [], set()
@@ -136,6 +137,8 @@ def main():
     ap.add_argument("artists", nargs="*")
     ap.add_argument("--file")
     ap.add_argument("--include-singles", action="store_true")
+    ap.add_argument("--refresh", action="store_true",
+                    help="Rebuild existing artist CSVs instead of skipping them")
     ap.add_argument("--out", default="discographies")
     a = ap.parse_args()
     if a.file:
@@ -149,7 +152,7 @@ def main():
     for n in names:
         print(f"Fetching {n} ...", flush=True)
         try:
-            fn = fetch_one(n, outdir, a.include_singles)
+            fn = fetch_one(n, outdir, a.include_singles, a.refresh)
             if fn: written.append(fn)
         except Exception as e:
             print(f"  !! error on {n}: {e}", file=sys.stderr, flush=True)

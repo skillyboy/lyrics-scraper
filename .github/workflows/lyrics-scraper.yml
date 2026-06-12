@@ -56,7 +56,8 @@ jobs:
 
           while true; do
             echo "===== Scraper pass $pass ====="
-            python afro_discographies.py --file artists.txt
+            python scripts/discover_artists.py --max-new 10 --min-fans 5000
+            python afro_discographies.py --file artists.txt --include-singles
             python lyrics_scraper.py
 
             if python scripts/lyrics_status.py --fail-if-incomplete; then
@@ -86,10 +87,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add discographies
+          git add artists.txt discographies
           if git diff --cached --quiet; then
-            echo "No discography changes to commit."
+            echo "No artist or discography changes to commit."
           else
-            git commit -m "Refresh discographies"
+            git commit -m "Refresh artists and discographies"
             git push
           fi

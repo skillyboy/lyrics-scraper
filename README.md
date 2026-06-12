@@ -36,8 +36,9 @@ GENIUS_TOKEN=your_token
 Build discographies:
 
 ```powershell
-python afro_discographies.py --file artists.txt
-python afro_discographies.py --include-singles "Flavour"
+python scripts/discover_artists.py --max-new 10
+python afro_discographies.py --file artists.txt --include-singles
+python afro_discographies.py --file artists.txt --include-singles --refresh  # force rebuild
 ```
 
 Fetch lyrics:
@@ -65,10 +66,11 @@ GENIUS_TOKEN
 You can also run it manually from the repository's **Actions** tab using the
 `Lyrics Scraper` workflow.
 
-The workflow refreshes `discographies/`, keeps retrying lyric fetches until all
-eligible songs have lyric files or the CI time budget expires, and commits CSV
-changes back to `main`. Generated `lyrics/` output is ignored by Git, cached
-between CI runs, and uploaded as a 30-day workflow artifact.
+The workflow discovers new likely top African artists from Deezer search,
+refreshes `artists.txt` and `discographies/`, keeps retrying lyric fetches until
+all eligible songs have lyric files or the CI time budget expires, and commits
+artist/CSV changes back to `main`. Generated `lyrics/` output is ignored by Git,
+cached between CI runs, and uploaded as a 30-day workflow artifact.
 
 ### Local Windows Runner
 

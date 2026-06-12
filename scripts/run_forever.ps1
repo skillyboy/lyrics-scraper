@@ -1,0 +1,91 @@
+$ErrorActionPreference = "Stop"
+
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$logDir = Join-Path $projectRoot "logs"
+$envFile = Join-Path $projectRoot ".env"
+$pidFile = Join-Path $projectRoot "logs\lyrics-scraper.pid"
+
+New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+Set-Location -LiteralPath $projectRoot
+
+if (Test-Path -LiteralPath $envFile) {
+    Get-Content -LiteralPath $envFile | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith("#") -and $line -match "^([^=]+)=(.*)$") {
+            $name = $Matches[1].Trim()
+            $value = $Matches[2].Trim().Trim('"').Trim("'")
+            [Environment]::SetEnvironmentVariable($name, $value, "Process")
+        }
+    }
+}
+
+if (-not $env:GENIUS_TOKEN) {
+    throw "GENIUS_TOKEN is not set. Add GENIUS_TOKEN=your_token to .env, then start this script again."
+}
+
+function Invoke-ScraperStep {
+    param(
+        [string]$Name,
+        [scriptblock]$Command
+    )
+
+    Write-Host "--- $Name started at $(Get-Date -Format o) ---"
+    try {
+        & $Command
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "--- $Name failed with exit code $LASTEXITCODE ---"
+            return $false
+        }
+        Write-Host "--- $Name finished at $(Get-Date -Format o) ---"
+        return $true
+    }
+    catch {
+        Write-Host "--- $Name threw: $($_.Exception.Message) ---"
+        return $false
+    }
+}
+
+$PID | Set-Content -LiteralPath $pidFile -Encoding ascii
+$timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
+$logPath = Join-Path $logDir "lyrics-scraper-forever-$timestamp.log"
+
+Start-Transcript -Path $logPath -Append | Out-Null
+try {
+    $pass = 1
+    while ($true) {
+        Write-Host "===== Local scraper pass $pass started at $(Get-Date -Format o) ====="
+
+        $discoverOk = Invoke-ScraperStep "Artist discovery" {
+            python .\scripts\discover_artists.py --max-new 10 --min-fans 5000
+        }
+        $discogOk = Invoke-ScraperStep "Discography build" {
+            python .\afro_discographies.py --file .\artists.txt --include-singles
+        }
+        $lyricsOk = Invoke-ScraperStep "Lyrics scrape" {
+            python .\lyrics_scraper.py
+        }
+
+        if (-not ($discoverOk -and $discogOk -and $lyricsOk)) {
+            Write-Host "One or more steps failed. Progress is preserved; retrying after 5 minutes."
+            $pass += 1
+            Start-Sleep -Seconds 300
+            continue
+        }
+
+        python .\scripts\lyrics_status.py --fail-if-incomplete
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "All eligible songs have valid lyric files. Stopping."
+            break
+        }
+
+        $pass += 1
+        Write-Host "Still incomplete. Sleeping 5 minutes before the next pass."
+        Start-Sleep -Seconds 300
+    }
+}
+finally {
+    if (Test-Path -LiteralPath $pidFile) {
+        Remove-Item -LiteralPath $pidFile -Force
+    }
+    Stop-Transcript | Out-Null
+}
