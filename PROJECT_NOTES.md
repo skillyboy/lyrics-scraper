@@ -57,12 +57,12 @@ _Last updated: 2026-06-12_
   - Flavour returned no albums (Deezer types his releases as singles); re-ran with
     `--include-singles` → 11 songs. Thin for Flavour N'abania — the Deezer match may
     be a different artist; verify if he matters.
-- **Stage 2 — RUNNING** (background task `by2io3xwi`).
-  - Done (2/35 artists processed alphabetically):
-    - **2baba** — 102/112 saved, 8 not found (skits/interludes).
-    - **Adekunle Gold** — 94/94 saved, 0 not found (clean run).
-  - In progress: Angélique Kidjo, then the remaining 32 artists.
-  - ETA: 1–2 hours total at ~1–2 s/song.
+- **Stage 2 — RUNNING 24/7 in GitHub Actions** (`.github/workflows/lyrics-scraper.yml`).
+  - Cron fires at 00:00/06:00/12:00/18:00 UTC; each run scrapes for up to 5.5 h,
+    resumes from the `lyrics/` cache, and uploads the lyrics as a run artifact.
+  - Also triggers on every push to `main` and manually via "Run workflow".
+  - Requires the `GENIUS_TOKEN` repository secret (set 2026-06-12).
+  - Repo made public on 2026-06-12 so Actions minutes are free/unlimited.
 
 ## Gotchas
 
