@@ -61,8 +61,10 @@ jobs:
             python lyrics_scraper.py
 
             if python scripts/lyrics_status.py --fail-if-incomplete; then
-              echo "All eligible songs have lyric files."
-              break
+              echo "All currently known artists are complete. Sleeping before another discovery cycle."
+              sleep 900
+              pass=$((pass + 1))
+              continue
             fi
 
             if [ "$SECONDS" -ge "$deadline" ]; then

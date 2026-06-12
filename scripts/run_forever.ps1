@@ -72,13 +72,14 @@ try {
             continue
         }
 
+        $pass += 1
         python .\scripts\lyrics_status.py --fail-if-incomplete
         if ($LASTEXITCODE -eq 0) {
-            Write-Host "All eligible songs have valid lyric files. Stopping."
-            break
+            Write-Host "All currently known artists are complete. Sleeping 15 minutes, then discovering more artists."
+            Start-Sleep -Seconds 900
+            continue
         }
 
-        $pass += 1
         Write-Host "Still incomplete. Sleeping 5 minutes before the next pass."
         Start-Sleep -Seconds 300
     }
