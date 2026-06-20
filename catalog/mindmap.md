@@ -1,0 +1,162 @@
+# Lyrics Catalog Mind Map
+
+- Lyrics Scraper Catalog (138 artists, 14734 songs, 10211 lyrics saved)
+  - Central Africa (6 artists, 861 songs)
+    - Cameroon (2 artists, 120 songs, 113 saved, 7 missing)
+      - Locko: 106 songs, 100 saved, 6 missing
+      - Libianca: 14 songs, 13 saved, 1 missing
+    - DR Congo (4 artists, 741 songs, 515 saved, 226 missing)
+      - Fally Ipupa: 285 songs, 229 saved, 56 missing
+      - GIMS: 240 songs, 195 saved, 45 missing
+      - Dadju: 143 songs, 31 saved, 112 missing
+      - Innoss'B: 73 songs, 60 saved, 13 missing
+  - East Africa (16 artists, 1614 songs)
+    - Kenya (7 artists, 689 songs, 421 saved, 268 missing)
+      - Bien: 205 songs, 80 saved, 125 missing
+      - Khaligraph Jones: 156 songs, 129 saved, 27 missing
+      - Bensoul: 90 songs, 64 saved, 26 missing
+      - Sauti Sol: 89 songs, 83 saved, 6 missing
+      - Nyashinski: 70 songs, 65 saved, 5 missing
+      - Nviiri The Storyteller: 50 songs, 0 saved, 50 missing
+      - Nikita Kering: 29 songs, 0 saved, 29 missing
+    - Tanzania (9 artists, 925 songs, 675 saved, 250 missing)
+      - Harmonize: 164 songs, 156 saved, 8 missing
+      - Rayvanny: 148 songs, 139 saved, 9 missing
+      - Diamond Platnumz: 144 songs, 68 saved, 76 missing
+      - Barnaba: 127 songs, 109 saved, 18 missing
+      - Mbosso: 81 songs, 77 saved, 4 missing
+      - Marioo: 76 songs, 0 saved, 76 missing
+      - Alikiba: 68 songs, 66 saved, 2 missing
+      - Zuchu: 62 songs, 60 saved, 2 missing
+      - Nandy: 55 songs, 0 saved, 55 missing
+  - North Africa (3 artists, 354 songs)
+    - Algeria (2 artists, 347 songs, 180 saved, 167 missing)
+      - Khaled: 220 songs, 180 saved, 40 missing
+      - Soolking: 127 songs, 0 saved, 127 missing
+    - Egypt (1 artists, 7 songs, 6 saved, 1 missing)
+      - Afroto: 7 songs, 6 saved, 1 missing
+  - Southern Africa (29 artists, 2980 songs)
+    - Eswatini (1 artists, 29 songs, 17 saved, 12 missing)
+      - Uncle Waffles: 29 songs, 17 saved, 12 missing
+    - South Africa (27 artists, 2872 songs, 1673 saved, 1199 missing)
+      - Busta 929: 300 songs, 163 saved, 137 missing
+      - Kabza De Small: 272 songs, 134 saved, 138 missing
+      - Kelvin Momo: 241 songs, 159 saved, 82 missing
+      - Nasty C: 160 songs, 151 saved, 9 missing
+      - Cassper Nyovest: 133 songs, 118 saved, 15 missing
+      - Focalistic: 131 songs, 96 saved, 35 missing
+      - Mellow & Sleazy: 131 songs, 83 saved, 48 missing
+      - Makhadzi: 115 songs, 71 saved, 44 missing
+      - Black Coffee: 109 songs, 60 saved, 49 missing
+      - Sjava: 104 songs, 98 saved, 6 missing
+      - Young Stunna: 103 songs, 0 saved, 103 missing
+      - AKA: 99 songs, 87 saved, 12 missing
+      - DJ Maphorisa: 96 songs, 62 saved, 34 missing
+      - Msaki: 93 songs, 0 saved, 93 missing
+      - Sun-El Musician: 91 songs, 54 saved, 37 missing
+      - Lady Du: 90 songs, 0 saved, 90 missing
+      - Master KG: 79 songs, 61 saved, 18 missing
+      - Nomfundo Moh: 73 songs, 0 saved, 73 missing
+      - Aymos: 67 songs, 55 saved, 12 missing
+      - Musa Keys: 65 songs, 54 saved, 11 missing
+      - Samthing Soweto: 63 songs, 0 saved, 63 missing
+      - Nkosazana Daughter: 60 songs, 0 saved, 60 missing
+      - Boohle: 55 songs, 46 saved, 9 missing
+      - Mlindo The Vocalist: 44 songs, 34 saved, 10 missing
+      - Tyla: 34 songs, 32 saved, 2 missing
+      - Sho Madjozi: 33 songs, 26 saved, 7 missing
+      - Ami Faku: 31 songs, 29 saved, 2 missing
+    - Zimbabwe (1 artists, 79 songs, 0 saved, 79 missing)
+      - Sha Sha: 79 songs, 0 saved, 79 missing
+  - West Africa (84 artists, 8925 songs)
+    - Benin (1 artists, 159 songs, 142 saved, 17 missing)
+      - Angélique Kidjo: 159 songs, 142 saved, 17 missing
+    - Cote d'Ivoire (2 artists, 182 songs, 161 saved, 21 missing)
+      - Tiken Jah Fakoly: 110 songs, 95 saved, 15 missing
+      - Afro B: 72 songs, 66 saved, 6 missing
+    - Ghana (22 artists, 2879 songs, 1857 saved, 1022 missing)
+      - Shatta Wale: 744 songs, 676 saved, 68 missing
+      - Becca: 269 songs, 248 saved, 21 missing
+      - Stonebwoy: 249 songs, 211 saved, 38 missing
+      - Sarkodie: 246 songs, 217 saved, 29 missing
+      - Strongman: 134 songs, 0 saved, 134 missing
+      - Kojo Antwi: 130 songs, 0 saved, 130 missing
+      - Kuami Eugene: 97 songs, 87 saved, 10 missing
+      - Fameye: 93 songs, 0 saved, 93 missing
+      - R2bees: 89 songs, 0 saved, 89 missing
+      - DarkoVibes: 88 songs, 50 saved, 38 missing
+      - Kelvyn Boy: 86 songs, 0 saved, 86 missing
+      - Kwesi Arthur: 82 songs, 49 saved, 33 missing
+      - King Promise: 78 songs, 74 saved, 4 missing
+      - Akwaboah: 65 songs, 52 saved, 13 missing
+      - amaarae: 62 songs, 61 saved, 1 missing
+      - Camidoh: 59 songs, 0 saved, 59 missing
+      - Kofi Kinaata: 55 songs, 0 saved, 55 missing
+      - Okyeame Kwame: 55 songs, 0 saved, 55 missing
+      - Efya: 53 songs, 0 saved, 53 missing
+      - Black Sherif: 51 songs, 49 saved, 2 missing
+      - Gyakie: 51 songs, 43 saved, 8 missing
+      - KiDi: 43 songs, 40 saved, 3 missing
+    - Guinea (1 artists, 70 songs, 66 saved, 4 missing)
+      - MHD: 70 songs, 66 saved, 4 missing
+    - Mali (4 artists, 385 songs, 310 saved, 75 missing)
+      - Salif Keita: 126 songs, 98 saved, 28 missing
+      - Aya Nakamura: 113 songs, 113 saved, 0 missing
+      - Fatoumata Diawara: 102 songs, 72 saved, 30 missing
+      - Oumou Sangaré: 44 songs, 27 saved, 17 missing
+    - Nigeria (53 artists, 5032 songs, 4062 saved, 970 missing)
+      - Olamide: 286 songs, 277 saved, 9 missing
+      - Falz: 250 songs, 190 saved, 60 missing
+      - DaVido: 199 songs, 189 saved, 10 missing
+      - Burna Boy: 197 songs, 188 saved, 9 missing
+      - Reminisce: 180 songs, 0 saved, 180 missing
+      - Odumodublvck: 179 songs, 139 saved, 40 missing
+      - Yemi Alade: 168 songs, 156 saved, 12 missing
+      - Fela Kuti: 165 songs, 122 saved, 43 missing
+      - Phyno: 157 songs, 152 saved, 5 missing
+      - Mr Eazi: 149 songs, 111 saved, 38 missing
+      - Tiwa Savage: 137 songs, 124 saved, 13 missing
+      - Wizkid: 135 songs, 134 saved, 1 missing
+      - 2baba: 130 songs, 119 saved, 11 missing
+      - Adekunle Gold: 118 songs, 118 saved, 0 missing
+      - Seyi Vibez: 114 songs, 109 saved, 5 missing
+      - Blaqbonez: 110 songs, 106 saved, 4 missing
+      - P-Square: 103 songs, 96 saved, 7 missing
+      - Joeboy: 102 songs, 97 saved, 5 missing
+      - Kizz Daniel: 98 songs, 64 saved, 34 missing
+      - Tekno: 97 songs, 93 saved, 4 missing
+      - Bella Shmurda: 94 songs, 90 saved, 4 missing
+      - Wande Coal: 92 songs, 87 saved, 5 missing
+      - Simi: 90 songs, 0 saved, 90 missing
+      - Oxlade: 87 songs, 78 saved, 9 missing
+      - BNXN: 86 songs, 84 saved, 2 missing
+      - Fireboy Dml: 85 songs, 83 saved, 2 missing
+      - Rema: 82 songs, 80 saved, 2 missing
+      - Asake: 80 songs, 79 saved, 1 missing
+      - Jesse Jagz: 80 songs, 0 saved, 80 missing
+      - Mayorkun: 73 songs, 67 saved, 6 missing
+      - Ayra Starr: 72 songs, 71 saved, 1 missing
+      - Young Jonn: 72 songs, 70 saved, 2 missing
+      - CKay: 71 songs, 66 saved, 5 missing
+      - Victony: 71 songs, 68 saved, 3 missing
+      - Umu Obiligbo: 70 songs, 0 saved, 70 missing
+      - Zinoleesky: 70 songs, 59 saved, 11 missing
+      - Shallipopi: 68 songs, 65 saved, 3 missing
+      - Tems: 67 songs, 60 saved, 7 missing
+      - Ruger: 65 songs, 62 saved, 3 missing
+      - Omah lay: 63 songs, 62 saved, 1 missing
+      - Lojay: 55 songs, 49 saved, 6 missing
+      - Naira Marley: 54 songs, 52 saved, 2 missing
+      - MohBad: 45 songs, 43 saved, 2 missing
+      - Crayon: 42 songs, 0 saved, 42 missing
+      - Magixx: 39 songs, 0 saved, 39 missing
+      - Pheelz: 39 songs, 20 saved, 19 missing
+      - Qing Madi: 39 songs, 0 saved, 39 missing
+      - LADIPOE: 33 songs, 31 saved, 2 missing
+      - FAVE: 32 songs, 25 saved, 7 missing
+      - Bayanni: 17 songs, 17 saved, 0 missing
+      - DJ Kaywise: 13 songs, 0 saved, 13 missing
+      - Flavour: 11 songs, 10 saved, 1 missing
+      - Ycee: 1 songs, 0 saved, 1 missing
+    - Senegal (1 artists, 218 songs, 13 saved, 205 missing)
+      - Youssou N'Dour: 218 songs, 13 saved, 205 missing

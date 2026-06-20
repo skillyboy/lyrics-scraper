@@ -13,65 +13,64 @@ from pathlib import Path
 
 import requests
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 API = "https://api.deezer.com"
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_EXCLUSIONS = ROOT / "metadata" / "excluded_artists.csv"
 DEFAULT_TOP_ARTISTS = [
-    "CKay",
-    "Joeboy",
-    "Mayorkun",
-    "Tekno",
-    "Wande Coal",
-    "BNXN",
-    "Victony",
-    "Ruger",
-    "Oxlade",
-    "Lojay",
-    "Young Jonn",
-    "Zinoleesky",
-    "Naira Marley",
-    "Blaqbonez",
-    "ODUMODUBLVCK",
-    "Spyro",
-    "Qing Madi",
-    "Libianca",
-    "King Promise",
-    "KiDi",
-    "Kuami Eugene",
-    "Gyakie",
-    "Amaarae",
-    "Camidoh",
-    "DarkoVibes",
-    "Lasmid",
-    "DJ Maphorisa",
-    "Focalistic",
-    "Uncle Waffles",
-    "Musa Keys",
-    "Kelvin Momo",
-    "Busta 929",
-    "Mellow & Sleazy",
-    "Makhadzi",
-    "Sjava",
-    "Cassper Nyovest",
-    "AKA",
-    "Sho Madjozi",
-    "Ami Faku",
-    "Nomfundo Moh",
-    "Sun-El Musician",
-    "Rayvanny",
-    "Zuchu",
-    "Mbosso",
-    "Ali Kiba",
-    "Sauti Sol",
-    "Bien",
-    "Khaligraph Jones",
-    "Nyashinski",
-    "Innoss'B",
-    "Tiken Jah Fakoly",
-    "Salif Keita",
-    "Oumou Sangare",
-    "Fatoumata Diawara",
-    "MHD",
-    "Aya Nakamura",
+    "CKay", "Joeboy", "Mayorkun", "Tekno", "Wande Coal", "BNXN", "Victony",
+    "Ruger", "Oxlade", "Lojay", "Young Jonn", "Zinoleesky", "Naira Marley",
+    "Blaqbonez", "ODUMODUBLVCK", "Spyro", "Qing Madi", "Libianca",
+    "King Promise", "KiDi", "Kuami Eugene", "Gyakie", "Amaarae", "Camidoh",
+    "DarkoVibes", "Lasmid", "DJ Maphorisa", "Focalistic", "Uncle Waffles",
+    "Musa Keys", "Kelvin Momo", "Busta 929", "Mellow & Sleazy", "Makhadzi",
+    "Sjava", "Cassper Nyovest", "AKA", "Sho Madjozi", "Ami Faku",
+    "Nomfundo Moh", "Sun-El Musician", "Rayvanny", "Zuchu", "Mbosso",
+    "Ali Kiba", "Sauti Sol", "Bien", "Khaligraph Jones", "Nyashinski",
+    "Innoss'B", "Tiken Jah Fakoly", "Salif Keita", "Oumou Sangare",
+    "Fatoumata Diawara", "MHD", "Aya Nakamura",
+    # Extended seed — Naija new wave
+    "Portable", "Mohbad", "Bayanni", "Crayon", "Fave", "Aymos", "Musa Keys",
+    "T-Classic", "Bella Shmurda", "Ladipoe", "Bnxn", "Tycoon", "Kizz Daniel",
+    "Pheelz", "Magixx", "Yemi Alade", "Umu Obiligbo",
+    "Falz", "Simi", "Yung6ix", "Jesse Jagz", "Ycee", "Reminisce",
+    # East Africa
+    "Marioo", "Harmonize", "Kusah", "Nandy", "Jay Melody", "Barnaba",
+    "Nviiri the Storyteller", "Bensoul", "Nikita Kering",
+    # Southern Africa
+    "Mlindo The Vocalist", "Samthing Soweto", "Msaki", "Langa Mavuso",
+    "Lady Du", "Boohle", "Nkosazana Daughter", "Young Stunna",
+    "Kabza De Small", "Sha Sha", "Mpho Sebina",
+    # West Africa (Ghana/Francophone)
+    "Stonebwoy", "Kojo Antwi", "Efya", "Okyeame Kwame", "R2Bees",
+    "Kofi Kinaata", "Becca", "Akwaboah", "Fameye", "Strongman",
+    "Medikal", "Kelvyn Boy", "Kwesi Arthur", "Darkovibes",
+    "Fally Ipupa", "Gims", "Dadju", "Maitre Gims", "Locko",
+    # North/Horn Africa
+    "Khaled", "Maître Gims", "Soolking", "Lotfi DK",
 ]
+
+DEFAULT_GENRE_QUERIES = [
+    "afrobeats", "afropop", "afro pop Nigeria", "afro soul South Africa",
+    "amapiano", "afro house", "naija music", "highlife Ghana",
+    "bongo flava Tanzania", "zilizopendwa Kenya", "afro trap",
+    "francophone afro", "afro R&B", "afroswing", "gengetone Kenya",
+    "afro dancehall", "afrobeat Fela", "juju music Nigeria",
+]
+
+DEFAULT_EXCLUDED_ARTISTS = {
+    # False positives found by local runs and country catalog review.
+    "amapiano",
+    "bensonboone",
+    "countrybeat",
+    "orquestraouropreto",
+    "zgroop",
+    "afrocubanallstars",
+}
 
 
 @dataclass(frozen=True)
@@ -96,6 +95,17 @@ def load_existing(path: Path) -> tuple[list[str], set[str]]:
         if line.strip() and not line.lstrip().startswith("#")
     ]
     return names, {normalize(name) for name in names}
+
+
+def load_exclusions(path: Path) -> set[str]:
+    exclusions = set(DEFAULT_EXCLUDED_ARTISTS)
+    if not path.exists():
+        return exclusions
+    for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines()[1:]:
+        parts = [part.strip() for part in line.split(",")]
+        if parts and parts[0]:
+            exclusions.add(normalize(parts[0]))
+    return exclusions
 
 
 def deezer_get(session: requests.Session, url: str, params: dict | None = None) -> dict:
@@ -197,15 +207,19 @@ def main() -> int:
     parser.add_argument("--min-fans", type=int, default=5000, help="Minimum Deezer fan count.")
     parser.add_argument("--top-artist", action="append", dest="top_artists", help="Known top artist to verify and add. Can be repeated.")
     parser.add_argument("--query", action="append", dest="queries", default=[], help="Loose discovery query. Can be repeated; use sparingly because broad search can be noisy.")
+    parser.add_argument("--exclude-file", default=str(DEFAULT_EXCLUSIONS), help="CSV of artists to block from discovery.")
     parser.add_argument("--dry-run", action="store_true", help="Print discoveries without editing the file.")
     args = parser.parse_args()
 
     artist_file = Path(args.file)
     existing_names, existing_keys = load_existing(artist_file)
+    excluded_keys = load_exclusions(Path(args.exclude_file))
     top_artists = args.top_artists or DEFAULT_TOP_ARTISTS
+    queries = args.queries or DEFAULT_GENRE_QUERIES
     candidates = [
-        c for c in search_candidates(top_artists, args.queries, args.min_fans)
+        c for c in search_candidates(top_artists, queries, args.min_fans)
         if normalize(c.name) not in existing_keys
+        and normalize(c.name) not in excluded_keys
     ]
     additions = candidates[: args.max_new]
 

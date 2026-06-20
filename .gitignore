@@ -10,6 +10,7 @@ env/
 # Generated output / local data
 lyrics/
 logs/
+data/
 
 # OS/editor noise
 .DS_Store

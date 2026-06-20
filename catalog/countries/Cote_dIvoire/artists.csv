@@ -1,0 +1,3 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+West Africa,Cote d'Ivoire,CI,diaspora,Afro B,72,66,6,medium,discographies\Afro_B.csv,lyrics\Afro_B,UK-based Ivorian artist
+West Africa,Cote d'Ivoire,CI,local,Tiken Jah Fakoly,110,95,15,high,discographies\Tiken_Jah_Fakoly.csv,lyrics\Tiken_Jah_Fakoly,

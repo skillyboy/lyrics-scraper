@@ -4,6 +4,11 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $logDir = Join-Path $projectRoot "logs"
 $envFile = Join-Path $projectRoot ".env"
 $pidFile = Join-Path $projectRoot "logs\lyrics-scraper.pid"
+$maxNewArtists = 25
+$minFans = 3000
+$retrySleepSeconds = 300
+$completeSleepSeconds = 900
+$retryKnownNotFoundEvery = 12
 
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 Set-Location -LiteralPath $projectRoot
@@ -56,32 +61,42 @@ try {
         Write-Host "===== Local scraper pass $pass started at $(Get-Date -Format o) ====="
 
         $discoverOk = Invoke-ScraperStep "Artist discovery" {
-            python .\scripts\discover_artists.py --max-new 10 --min-fans 5000
+            python .\scripts\discover_artists.py --max-new $maxNewArtists --min-fans $minFans
         }
         $discogOk = Invoke-ScraperStep "Discography build" {
             python .\afro_discographies.py --file .\artists.txt --include-singles
         }
+        $lyricsArgs = @(".\lyrics_scraper.py")
+        if ($retryKnownNotFoundEvery -gt 0 -and ($pass % $retryKnownNotFoundEvery) -ne 0) {
+            $lyricsArgs += "--skip-known-not-found"
+        }
         $lyricsOk = Invoke-ScraperStep "Lyrics scrape" {
-            python .\lyrics_scraper.py
+            python $lyricsArgs
+        }
+        $catalogOk = Invoke-ScraperStep "Country catalog / mind map" {
+            python .\scripts\build_catalog.py
+        }
+        $logsOk = Invoke-ScraperStep "Log self-improvement report" {
+            python .\scripts\analyze_logs.py
         }
 
-        if (-not ($discoverOk -and $discogOk -and $lyricsOk)) {
-            Write-Host "One or more steps failed. Progress is preserved; retrying after 5 minutes."
+        if (-not ($discoverOk -and $discogOk -and $lyricsOk -and $catalogOk -and $logsOk)) {
+            Write-Host "One or more steps failed. Progress is preserved; retrying after $retrySleepSeconds seconds."
             $pass += 1
-            Start-Sleep -Seconds 300
+            Start-Sleep -Seconds $retrySleepSeconds
             continue
         }
 
         $pass += 1
         python .\scripts\lyrics_status.py --fail-if-incomplete
         if ($LASTEXITCODE -eq 0) {
-            Write-Host "All currently known artists are complete. Sleeping 15 minutes, then discovering more artists."
-            Start-Sleep -Seconds 900
+            Write-Host "All currently known artists are complete. Sleeping $completeSleepSeconds seconds, then discovering more artists."
+            Start-Sleep -Seconds $completeSleepSeconds
             continue
         }
 
-        Write-Host "Still incomplete. Sleeping 5 minutes before the next pass."
-        Start-Sleep -Seconds 300
+        Write-Host "Still incomplete. Sleeping $retrySleepSeconds seconds before the next pass."
+        Start-Sleep -Seconds $retrySleepSeconds
     }
 }
 finally {

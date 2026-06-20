@@ -31,9 +31,65 @@ For scheduled runs, put the token in a local `.env` file:
 GENIUS_TOKEN=your_token
 ```
 
+The Python scripts also read this `.env` file automatically.
+
 ## Usage
 
-Build discographies:
+Run the full pipeline once for every known artist and song:
+
+```powershell
+python scripts/run_pipeline.py --once
+```
+
+Run it once without discovering new artists first:
+
+```powershell
+python scripts/run_pipeline.py --once --skip-discovery
+```
+
+Keep discovering artists and scraping lyrics continuously:
+
+```powershell
+python scripts/run_pipeline.py
+```
+
+Check progress:
+
+```powershell
+python scripts/lyrics_status.py
+```
+
+Analyze logs for repeated misses/errors:
+
+```powershell
+python scripts/analyze_logs.py
+```
+
+This writes `logs/self_improvement_report.md`. The forever pipeline also refreshes
+that report after each pass. Normal passes skip source-set misses already listed in
+`lyrics/_MISSES.csv`; every 12th pass retries those known misses in case a source
+has better data later.
+
+Build the country catalog and mind map:
+
+```powershell
+python scripts/build_catalog.py
+```
+
+The generated catalog is written to `catalog/`:
+
+- `catalog/mindmap.md` is a readable region -> country -> artist map.
+- `catalog/mindmap.mmd` is Mermaid mind-map source.
+- `catalog/country_index.csv` summarizes totals by country.
+- `catalog/artist_index.csv` summarizes totals by artist.
+- `catalog/song_index.csv` has every song with country, artist, album, and lyric status.
+- `catalog/countries/<Country>/` contains per-country artist and song indexes.
+
+Country classification lives in `metadata/artist_countries.csv`. When discovery finds
+new artists that are not mapped yet, `scripts/build_catalog.py` lists them in
+`catalog/unclassified_artists.csv` so they can be reviewed later.
+
+Build discographies only:
 
 ```powershell
 python scripts/discover_artists.py --max-new 10
@@ -41,13 +97,22 @@ python afro_discographies.py --file artists.txt --include-singles
 python afro_discographies.py --file artists.txt --include-singles --refresh  # force rebuild
 ```
 
-Fetch lyrics:
+Fetch lyrics only:
 
 ```powershell
 python lyrics_scraper.py
 python lyrics_scraper.py "Burna Boy" "Wizkid"
 python lyrics_scraper.py --file artists.txt
+python lyrics_scraper.py --sources genius,lrclib,lyricsovh "Akwaboah"
 ```
+
+Lyrics source order defaults to `genius,lrclib,lyricsovh`. Saved source metadata is
+written to `lyrics/_SOURCES.csv`, and full-source misses are tracked in
+`lyrics/_MISSES.csv` so old Genius-only misses can be retried through newer sources.
+
+`artists.txt` is the source of truth for who "all artists" means. Add names there,
+or let `scripts/discover_artists.py` append likely African artists from Deezer.
+Generated lyrics are saved under `lyrics/` and ignored by Git.
 
 ## Automation
 
@@ -81,6 +146,28 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_lyrics_scraper
 ```
 
 Logs are written to `logs/`.
+
+## Data Engineering
+
+Generated lyric files stay in `lyrics/`, while reviewed catalog indexes live in
+`catalog/`. The catalog excludes known false-positive discoveries listed in
+`metadata/excluded_artists.csv`.
+
+Build the reviewed catalog:
+
+```powershell
+python scripts/build_catalog.py
+```
+
+Build local training files:
+
+```powershell
+python scripts/build_training_dataset.py
+```
+
+Training outputs are written to `data/training/` and ignored by Git. Use them
+only where you have the rights or permission to process the lyrics for model
+training.
 
 ## Project Layout
 

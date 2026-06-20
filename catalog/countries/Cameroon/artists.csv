@@ -1,0 +1,3 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+Central Africa,Cameroon,CM,diaspora,Libianca,14,13,1,medium,discographies\Libianca.csv,lyrics\Libianca,Cameroon-US artist
+Central Africa,Cameroon,CM,local,Locko,106,100,6,high,discographies\Locko.csv,lyrics\Locko,

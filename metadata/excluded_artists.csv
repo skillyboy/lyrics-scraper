@@ -1,0 +1,7 @@
+Artist,Reason,Decision
+Amapiano,Genre term rather than a specific artist,exclude
+Benson Boone,Non-African discovery false positive,exclude
+CountryBeat,Unclassified discovery false positive,exclude
+Orquestra Ouro Preto,Non-African orchestral discovery false positive,exclude
+Zgroop,Unclassified discovery false positive,exclude
+Afro Cuban All Stars,Afro-Cuban group outside target African artist scope,exclude

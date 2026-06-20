@@ -1,0 +1,5 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+Central Africa,DR Congo,CD,diaspora,Dadju,143,31,112,medium,discographies\Dadju.csv,lyrics\Dadju,France-based Congolese artist
+Central Africa,DR Congo,CD,local,Fally Ipupa,285,229,56,high,discographies\Fally_Ipupa.csv,lyrics\Fally_Ipupa,
+Central Africa,DR Congo,CD,diaspora,GIMS,240,195,45,medium,discographies\GIMS.csv,lyrics\GIMS,France-based Congolese artist
+Central Africa,DR Congo,CD,local,Innoss'B,73,60,13,high,discographies\InnossB.csv,lyrics\InnossB,

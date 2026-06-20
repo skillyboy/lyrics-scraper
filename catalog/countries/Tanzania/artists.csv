@@ -1,0 +1,10 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+East Africa,Tanzania,TZ,local,Alikiba,68,66,2,high,discographies\Alikiba.csv,lyrics\Alikiba,
+East Africa,Tanzania,TZ,local,Barnaba,127,109,18,high,discographies\Barnaba.csv,lyrics\Barnaba,
+East Africa,Tanzania,TZ,local,Diamond Platnumz,144,68,76,high,discographies\Diamond_Platnumz.csv,lyrics\Diamond_Platnumz,
+East Africa,Tanzania,TZ,local,Harmonize,164,156,8,high,discographies\Harmonize.csv,lyrics\Harmonize,
+East Africa,Tanzania,TZ,local,Marioo,76,0,76,high,discographies\Marioo.csv,lyrics\Marioo,
+East Africa,Tanzania,TZ,local,Mbosso,81,77,4,high,discographies\Mbosso.csv,lyrics\Mbosso,
+East Africa,Tanzania,TZ,local,Nandy,55,0,55,high,discographies\Nandy.csv,lyrics\Nandy,
+East Africa,Tanzania,TZ,local,Rayvanny,148,139,9,high,discographies\Rayvanny.csv,lyrics\Rayvanny,
+East Africa,Tanzania,TZ,local,Zuchu,62,60,2,high,discographies\Zuchu.csv,lyrics\Zuchu,

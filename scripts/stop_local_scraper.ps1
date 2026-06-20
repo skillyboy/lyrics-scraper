@@ -22,6 +22,34 @@ if (-not $process) {
     exit 0
 }
 
-Stop-Process -Id $process.Id -Force
+$allProcesses = Get-CimInstance Win32_Process
+$childrenByParent = @{}
+foreach ($procInfo in $allProcesses) {
+    if (-not $childrenByParent.ContainsKey($procInfo.ParentProcessId)) {
+        $childrenByParent[$procInfo.ParentProcessId] = @()
+    }
+    $childrenByParent[$procInfo.ParentProcessId] += $procInfo.ProcessId
+}
+
+$toStop = New-Object System.Collections.Generic.List[int]
+function Add-ProcessTree {
+    param([int]$TargetProcessId)
+
+    if ($toStop.Contains($TargetProcessId)) {
+        return
+    }
+
+    $toStop.Add($TargetProcessId)
+    if ($childrenByParent.ContainsKey($TargetProcessId)) {
+        foreach ($childProcessId in $childrenByParent[$TargetProcessId]) {
+            Add-ProcessTree -TargetProcessId $childProcessId
+        }
+    }
+}
+
+Add-ProcessTree -TargetProcessId $process.Id
+foreach ($targetProcessId in ($toStop | Sort-Object -Descending)) {
+    Stop-Process -Id $targetProcessId -Force -ErrorAction SilentlyContinue
+}
 Remove-Item -LiteralPath $pidFile -Force
-Write-Host "Stopped local scraper process $($process.Id)."
+Write-Host "Stopped local scraper process tree rooted at $($process.Id)."

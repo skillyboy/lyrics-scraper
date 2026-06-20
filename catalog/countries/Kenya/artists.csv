@@ -1,0 +1,8 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+East Africa,Kenya,KE,local,Bensoul,90,64,26,high,discographies\Bensoul.csv,lyrics\Bensoul,
+East Africa,Kenya,KE,local,Bien,205,80,125,high,discographies\Bien.csv,lyrics\Bien,
+East Africa,Kenya,KE,local,Khaligraph Jones,156,129,27,high,discographies\Khaligraph_Jones.csv,lyrics\Khaligraph_Jones,
+East Africa,Kenya,KE,local,Nikita Kering,29,0,29,high,discographies\Nikita_Kering.csv,lyrics\Nikita_Kering,
+East Africa,Kenya,KE,local,Nviiri The Storyteller,50,0,50,high,discographies\Nviiri_The_Storyteller.csv,lyrics\Nviiri_The_Storyteller,
+East Africa,Kenya,KE,local,Nyashinski,70,65,5,high,discographies\Nyashinski.csv,lyrics\Nyashinski,
+East Africa,Kenya,KE,local,Sauti Sol,89,83,6,high,discographies\Sauti_Sol.csv,lyrics\Sauti_Sol,

@@ -1,0 +1,3 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+North Africa,Algeria,DZ,local,Khaled,220,180,40,high,discographies\Khaled.csv,lyrics\Khaled,
+North Africa,Algeria,DZ,diaspora,Soolking,127,0,127,high,discographies\Soolking.csv,lyrics\Soolking,France-based Algerian artist

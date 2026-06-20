@@ -1,0 +1,5 @@
+Region,Country,CountryCode,Scene,Artist,Songs,Lyrics Saved,Lyrics Missing,Confidence,Discography CSV,Lyrics Folder,Notes
+West Africa,Mali,ML,diaspora,Aya Nakamura,113,113,0,medium,discographies\Aya_Nakamura.csv,lyrics\Aya_Nakamura,French-Malian artist
+West Africa,Mali,ML,local,Fatoumata Diawara,102,72,30,high,discographies\Fatoumata_Diawara.csv,lyrics\Fatoumata_Diawara,
+West Africa,Mali,ML,local,Oumou Sangaré,44,27,17,high,discographies\Oumou_Sangaré.csv,lyrics\Oumou_Sangare,
+West Africa,Mali,ML,local,Salif Keita,126,98,28,high,discographies\Salif_Keita.csv,lyrics\Salif_Keita,

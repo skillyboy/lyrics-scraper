@@ -27,7 +27,14 @@ from pathlib import Path
 from urllib.parse import quote_plus
 import requests
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 API = "https://api.deezer.com"
+ROOT = Path(__file__).resolve().parent
+DEFAULT_EXCLUSIONS = ROOT / "metadata" / "excluded_artists.csv"
 FIELDS = ["Artist","Album","Type","Year","Track #","Song Title","Lyrics Search Link"]
 GENERIC_TITLES = {"intro","outro","interlude","skit"}
 
@@ -98,6 +105,21 @@ def norm(t):
     t = re.sub(r"\(.*?\)|\[.*?\]", "", t)
     return re.sub(r"[^a-z0-9]", "", t)
 
+def normalize_artist(n):
+    n = unicodedata.normalize("NFKD", n.lower())
+    return re.sub(r"[^a-z0-9]", "", n)
+
+def load_exclusions(path):
+    if not path.exists():
+        return set()
+    excluded = set()
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            artist = (row.get("Artist") or "").strip()
+            if artist:
+                excluded.add(normalize_artist(artist))
+    return excluded
+
 def safe_filename(n):
     return re.sub(r"[^\w\- ]","",n).strip().replace(" ","_") or "artist"
 
@@ -139,6 +161,8 @@ def main():
     ap.add_argument("--include-singles", action="store_true")
     ap.add_argument("--refresh", action="store_true",
                     help="Rebuild existing artist CSVs instead of skipping them")
+    ap.add_argument("--exclusions", default=str(DEFAULT_EXCLUSIONS),
+                    help="CSV of artists to exclude from builds and _ALL_ARTISTS.csv")
     ap.add_argument("--out", default="discographies")
     a = ap.parse_args()
     if a.file:
@@ -147,6 +171,8 @@ def main():
         names = a.artists
     else:
         names = STARTER_ARTISTS
+    exclusions = load_exclusions(Path(a.exclusions))
+    names = [name for name in names if normalize_artist(name) not in exclusions]
     outdir = Path(a.out); outdir.mkdir(exist_ok=True)
     written = []
     for n in names:
@@ -166,6 +192,9 @@ def main():
             with fn.open(encoding="utf-8") as f:
                 rows = list(csv.reader(f))
                 if not rows: continue
+                first_artist = rows[1][0] if len(rows) > 1 and rows[1] else fn.stem.replace("_", " ")
+                if normalize_artist(first_artist) in exclusions:
+                    continue
                 if not seen_header:
                     w.writerow(rows[0]); seen_header = True
                 w.writerows(rows[1:])
